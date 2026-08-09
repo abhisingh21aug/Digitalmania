@@ -1,4 +1,5 @@
 @import "../../../css-config/mixins.scss";
+
 .search-modal {
     position: fixed;
     width: 100%;
@@ -7,8 +8,10 @@
     top: 0;
     left: 0;
     background-color: white;
+
     transform: translateY(100%);
     animation: slideSearchWindow 0.5s ease forwards;
+
     .form-field {
         width: 100%;
         display: flex;
@@ -16,9 +19,11 @@
         padding: 10px 50px;
         border-bottom: 1px solid rgba(0, 0, 0, 0.1);
         position: relative;
+
         @include md {
             padding: 20px 0;
         }
+
         input {
             width: 100%;
             max-width: 1200px;
@@ -30,40 +35,97 @@
             outline: none;
             border: none;
             text-transform: uppercase;
+
             @include md {
                 height: 60px;
                 font-size: 25px;
             }
+
             &::placeholder {
                 color: #575454;
             }
         }
-        svg {
+
+        // Close icon
+        .close-icon {
             position: absolute;
             font-size: 25px;
             right: 20px;
             top: 50%;
             transform: translateY(-50%);
             cursor: pointer;
+
             @include md {
                 right: 40px;
                 font-size: 35px;
             }
         }
+
+        // Microphone button
+        .mic-button {
+            position: absolute;
+            right: 70px;
+            top: 50%;
+            transform: translateY(-50%);
+
+            border: none;
+            background: transparent;
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 5px;
+            font-size: 25px;
+
+            @include md {
+                right: 90px;
+                font-size: 35px;
+            }
+
+            // Override the general SVG positioning
+            svg {
+                position: static;
+                font-size: inherit;
+                transform: none;
+            }
+
+            &:hover {
+                transform: translateY(-50%) scale(1.1);
+            }
+
+            &.listening {
+                animation: micPulse 1s infinite;
+            }
+        }
     }
+
+    // Listening message
+    .listening-text {
+        text-align: center;
+        font-size: 14px;
+        margin-top: 10px;
+    }
+
+    // Search results
     .search-result-content {
         max-width: calc(100% - 20px);
         margin: 0 auto;
+
         @include md {
             max-width: 800px;
         }
+
         .search-results {
             height: calc(100vh - 110px);
             overflow: auto;
             margin: 20px 0;
+
             @include md {
                 height: calc(100vh - 160px);
             }
+
             .search-result-item {
                 display: flex;
                 align-items: center;
@@ -71,18 +133,22 @@
                 padding: 10px 0;
                 border-bottom: 1px solid rgba(0, 0, 0, 0.1);
                 cursor: pointer;
+
                 .image-container {
                     background-color: rgba(0, 0, 0, 0.05);
                     width: 60px;
                     height: 60px;
                     flex-shrink: 0;
+
                     img {
                         width: 100%;
                         height: 100%;
                     }
                 }
+
                 .prod-details {
                     overflow: hidden;
+
                     .name {
                         text-overflow: ellipsis;
                         white-space: nowrap;
@@ -93,6 +159,7 @@
                         font-weight: 600;
                         display: block;
                     }
+
                     .desc {
                         font-size: 14px;
                         line-height: 1;
@@ -106,13 +173,30 @@
             }
         }
     }
-
 }
+
+// Search window animation
 @keyframes slideSearchWindow {
     0% {
         transform: translateY(100%);
     }
+
     100% {
         transform: translateY(0);
+    }
+}
+
+// Microphone animation
+@keyframes micPulse {
+    0% {
+        transform: translateY(-50%) scale(1);
+    }
+
+    50% {
+        transform: translateY(-50%) scale(1.2);
+    }
+
+    100% {
+        transform: translateY(-50%) scale(1);
     }
 }
